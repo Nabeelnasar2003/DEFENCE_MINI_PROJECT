@@ -1,0 +1,197 @@
+.radar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.radar {
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: rgba(0, 60, 0, 0.9);
+  position: relative;
+  overflow: hidden;
+  border: 3px solid #17ff1e;
+}
+
+.circle {
+  border: 2px solid rgba(23, 255, 30, 0.3);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.c1 { width: 90%; height: 90%; }
+.c2 { width: 70%; height: 70%; }
+.c3 { width: 50%; height: 50%; }
+.c4 { width: 30%; height: 30%; }
+
+.beam {
+  width: 50%;
+  height: 2px;
+  background: #00ff41;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: left;
+  animation: rotate 2s linear infinite;
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg) translate(-50%); }
+  100% { transform: rotate(360deg) translate(-50%); }
+}
+
+.scanning-text {
+  margin-top: 20px;
+  color: #00ff41;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+
+.scan-btn {
+  margin-top: 25px;
+  padding: 14px 28px;
+  border-radius: 8px;
+  background: #28d76f;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.scan-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.scan-result {
+  margin-top: 25px;
+  background: rgba(0, 255, 0, 0.12);
+  border: 1px solid rgba(0, 255, 0, 0.45);
+  padding: 15px;
+  border-radius: 10px;
+  color: #fff;
+}
+
+/* 🔥 Radar animated circle */
+.radar-bg {
+  position: absolute;
+  top: 65px;
+  right: 70px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(0,255,100,0.18) 0%,
+    rgba(0,150,60,0.08) 60%,
+    transparent 80%
+  );
+  border: 2px solid rgba(0,255,120,0.32);
+  overflow: hidden;
+}
+
+/* 🔥 Rotating green sweep line */
+.radar-bg::before {
+  content: "";
+  position: absolute;
+  width: 170px;
+  height: 340px;
+  top: 0;
+  left: 170px;
+  background: linear-gradient(90deg,
+    rgba(0,255,0,0) 0%,
+    rgba(0,255,0,0.4) 100%
+  );
+  transform-origin: left center;
+  animation: radarSweep 3.8s linear infinite;
+}
+
+/* 🔥 Pulse effect to simulate detection */
+.radar-bg::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 0 25px 10px rgba(0,255,100,0.18);
+  animation: radarPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes radarSweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes radarPulse {
+  0% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.12; transform: scale(1.06); }
+  100% { opacity: 0.5; transform: scale(1); }
+}
+
+/* 🔥 Radar markers container */
+.radar-dots {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* 🔥 Dot style */
+.radar-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  animation: dotFade 4s linear forwards;
+}
+
+@keyframes dotFade {
+  0% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Severity color system */
+.dot-low     { background: #00eaff; }
+.dot-medium  { background: #ffe100; }
+.dot-high    { background: #ff2b2b; box-shadow: 0 0 10px 4px rgba(255,0,0,0.7); }
+
+/* Blinking effect only for HIGH severity */
+.dot-high {
+  animation: dotBlink 0.45s infinite alternate, dotFade 4s linear forwards;
+}
+
+@keyframes dotBlink {
+  from { opacity: 1; }
+  to { opacity: 0.3; }
+}
+
+
+.panel {
+  background: #102736;
+  border: 1px solid #0f6137;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 0 18px rgba(0, 255, 140, 0.05);
+}
+.panel-title {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #39ff8f;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.blink-alert {
+  animation: pulseBlink 0.8s infinite;
+}
+@keyframes pulseBlink {
+  50% { opacity: 0.2; }
+}

@@ -1,0 +1,105 @@
+.register-bg {
+  height: 100vh;
+  background: #071a14 url("https://www.transparenttextures.com/patterns/dark-denim.png");
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.register-card {
+  background: rgba(0, 40, 20, 0.9);
+  border: 2px solid #0a8b3e;
+  border-radius: 12px;
+  padding: 35px;
+  width: 450px;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 0 15px rgba(0, 255, 120, 0.2);
+}
+
+.heading {
+  text-align: center;
+  color: #b7ffcc;
+  margin-bottom: 25px;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  background: #0b2518;
+  border: 1px solid #065e33;
+  color: #d4ffe5;
+}
+
+.label {
+  color: #c8ffd9;
+  margin-bottom: 8px;
+  display: block;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.text-note {
+  color: #8effb1;
+  font-size: 13px;
+  text-align: center;
+  margin-top: -5px;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.btn-register {
+  width: 100%;
+  padding: 13px;
+  background: #05a04e;
+  border: none;
+  border-radius: 7px;
+  font-size: 17px;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+.btn-register:hover {
+  background: #0bd161;
+}
+
+.login-text {
+  text-align: center;
+  margin-top: 18px;
+  color: #bdfcd4;
+}
+
+.login-click {
+  color: #00ff6e;
+  cursor: pointer;
+  font-weight: bold;
+}
+.login-click:hover {
+  text-decoration: underline;
+}
+
+
+.error-text {
+  color: #ff4f4f;
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: #b7c4b4;
+  margin-top: -6px;
+}
+
+.link-green {
+  color: #0ad47a;
+  font-weight: 600;
+  cursor: pointer;
+}

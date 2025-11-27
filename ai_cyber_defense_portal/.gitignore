@@ -1,0 +1,51 @@
+# Node modules
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+build/
+frontend/build/
+backend/build/
+out/
+coverage/
+.parcel-cache/
+.cache/
+
+# Next/React/Vite specific
+.next/
+.nuxt/
+/.vite/
+
+# Environment files
+.env
+.env.*
+.env.local
+.env.production
+.env.development.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Misc
+.envrc
+*.pem
+*.key
+coverage/
+public/build/

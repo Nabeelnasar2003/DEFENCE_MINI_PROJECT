@@ -1,0 +1,118 @@
+/* === Military Tactical Dashboard UI === */
+.family-page {
+  min-height: 100vh;
+  background: #061621; /* Navy cyber background */
+  padding: 40px;
+  color: #d6ff6a;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Top Row: Title + Profile + Logout */
+.dashboard-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.family-title {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+/* Profile + Logout Box */
+.profile-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #0b2536;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 2px solid #2ecc71;
+  box-shadow: 0 0 10px rgba(0, 255, 120, 0.45);
+}
+
+.profile-circle {
+  width: 40px;
+  height: 40px;
+  background: #2ecc71;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 20px;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logout-btn {
+  background: #ff3b3b;
+  border: none;
+  padding: 8px 14px;
+  font-size: 14px;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  transition: .2s;
+}
+.logout-btn:hover { filter: brightness(1.18); }
+
+/* CARD GRID */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 32px;
+}
+
+/* CARD BOX */
+.card {
+  background: #0b2536;
+  border: 2px solid #144736;
+  border-left: 6px solid #2ecc71;
+  border-radius: 12px;
+  padding: 25px;
+  color: white;
+  box-shadow: 0 0 16px rgba(0, 255, 90, .22);
+  transition: 0.25s;
+}
+.card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(0, 255, 120, .38);
+}
+
+.card h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  color: #d6ff6a;
+}
+
+/* Alerts List */
+.alert-item {
+  background: #152b36;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  font-size: 15px;
+  border-left: 6px solid #f1c40f;
+}
+.alert-item.risk-high { border-left-color: #e74c3c; background: rgba(231,76,60,0.18); }
+.alert-item.risk-medium { border-left-color: #ffbe33; }
+.alert-item.risk-low { border-left-color: #2ecc71; }
+
+/* BUTTON */
+.scan-btn {
+  background: linear-gradient(90deg, #0f600f, #1fa91f);
+  border: 2px solid #2bff2b;
+  font-size: 18px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  color: white;
+  transition: 0.25s;
+  width: 100%;
+}
+.scan-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 13px #38ff38;
+}
